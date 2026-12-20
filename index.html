@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>Bhoomii, tumhare liye</title>
+<meta name="claude:search" content="Birthday surprise page for a friend named Bhoomii. A countdown to midnight, then a gift box to tap open with confetti and balloons, then a few message cards from her best friend. Plum, marigold and pink colours.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&family=Hind:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#240d30;--bg2:#44195a;--ink:#fff4e0;--mute:#cdb3d6;--gold:#ffc83d;--pink:#ff6fa5;--mint:#5ce0c0;--card:#ffffff14;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="light"]{--bg:#fff0f6;--bg2:#ffd6e6;--ink:#3a1340;--mute:#7a4f86;--card:#ffffffb0}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#fff0f6;--bg2:#ffd6e6;--ink:#3a1340;--mute:#7a4f86;--card:#ffffffb0}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;background:radial-gradient(circle at 50% 10%,var(--bg2),var(--bg) 75%);color:var(--ink);font-family:'Hind',system-ui,sans-serif;overflow-x:hidden}
+.stars{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20% 30%,var(--gold),transparent),radial-gradient(2px 2px at 70% 20%,var(--pink),transparent),radial-gradient(1.5px 1.5px at 40% 80%,var(--mint),transparent),radial-gradient(2px 2px at 85% 65%,var(--gold),transparent),radial-gradient(1.5px 1.5px at 10% 70%,var(--pink),transparent);animation:tw 3s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.35}to{opacity:1}}
+.scr{display:none;min-height:100vh;padding:28px 20px;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative}
+.scr.on{display:flex}
+h1,h2{font-family:'Baloo 2',sans-serif;margin:0;line-height:1.05}
+.t{font-size:clamp(30px,9vw,50px);font-weight:800}
+.big{font-size:clamp(46px,14vw,92px);font-weight:800;color:var(--gold)}
+.sub{font-size:19px;color:var(--mute);max-width:30ch;margin:14px auto 26px;line-height:1.5}
+.go{font:800 20px 'Baloo 2',sans-serif;background:var(--pink);color:#2a0a2a;border:0;border-radius:18px;padding:14px 28px;cursor:pointer;box-shadow:0 6px 0 #b83f72;transition:transform .1s,box-shadow .1s}
+.go:active{transform:translateY(5px);box-shadow:0 1px 0 #b83f72}
+.link{background:none;border:0;color:var(--mute);font:15px 'Hind',sans-serif;text-decoration:underline;cursor:pointer;margin-top:26px}
+button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.timer{display:flex;gap:12px;justify-content:center;margin-top:6px}
+.timer div{background:var(--card);border-radius:16px;padding:12px 10px;min-width:70px}
+.timer b{display:block;font:800 clamp(34px,10vw,52px)/1 'Baloo 2',sans-serif;color:var(--mint)}
+.timer span{font-size:13px;color:var(--mute)}
+.gift{position:relative;width:170px;height:170px;margin:10px auto 26px;cursor:pointer;animation:wob 1.6s ease-in-out infinite;background:none;border:0;padding:0}
+@keyframes wob{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-6px)}}
+.gift .bx{position:absolute;bottom:0;left:10px;right:10px;height:110px;background:var(--pink);border-radius:8px}
+.gift .bx:before{content:"";position:absolute;left:50%;margin-left:-14px;width:28px;top:0;bottom:0;background:var(--gold)}
+.gift .lid{position:absolute;top:22px;left:0;right:0;height:46px;background:#ff8fbb;border-radius:8px;transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .5s}
+.gift .lid:before{content:"";position:absolute;left:50%;margin-left:-14px;width:28px;top:0;bottom:0;background:var(--gold)}
+.gift .lid:after{content:"";position:absolute;left:50%;margin-left:-30px;top:-26px;width:60px;height:30px;border:8px solid var(--gold);border-radius:50% 50% 0 0}
+.gift.open{animation:none}.gift.open .lid{transform:translateY(-90px) rotate(-18deg);opacity:0}
+.deck{width:min(340px,88vw);min-height:230px;position:relative}
+.card{display:none;background:var(--card);border:2px solid var(--gold);border-radius:22px;padding:28px 20px;font-size:18px;line-height:1.6;min-height:300px;align-items:center;justify-content:center;flex-direction:column}
+.card.on{display:flex;animation:pop .4s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{from{transform:scale(.85) rotate(-3deg);opacity:0}}
+.card em{font:normal 800 40px 'Baloo 2',sans-serif;color:var(--gold);display:block;margin-bottom:6px}
+.dots{margin:18px 0 20px;color:var(--mute);letter-spacing:6px;font-size:14px}
+.hidden{display:none!important}
+.bal{position:fixed;bottom:-140px;width:60px;height:76px;border-radius:50% 50% 48% 48%;pointer-events:none;animation:up linear forwards;z-index:5}
+.bal:after{content:"";position:absolute;left:50%;top:100%;width:2px;height:50px;background:var(--mute)}
+@keyframes up{to{transform:translateY(-130vh) rotate(8deg)}}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
+@media (prefers-reduced-motion:reduce){.gift,.stars{animation:none}.bal{animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+
+<main id="s1" class="scr on">
+<h1 class="t">Bhoomii, ruko zara...</h1>
+<p class="sub">Kuch khaas tumhari ghadi ka intezaar kar raha hai.</p>
+<div class="timer" id="tm"><div><b id="h">00</b><span>ghante</span></div><div><b id="m">00</b><span>minute</span></div><div><b id="s">00</b><span>second</span></div></div>
+<button class="link hidden" id="skip">Demo: countdown chhodo, seedha dikhao</button>
+</main>
+
+<main id="s2" class="scr">
+<h2 class="t">Tumhare liye ek gift hai</h2>
+<p class="sub">Isse tap karke kholo.</p>
+<button class="gift" id="gift" aria-label="Gift kholo"><div class="bx"></div><div class="lid"></div></button>
+</main>
+
+<main id="s3" class="scr">
+<h1 class="big">Happy Birthday<br>Bhoomii!</h1>
+<p class="sub">Meri sabse achhi dost ke liye, kuch baatein.</p>
+<button class="go" id="more">Aage padho</button>
+</main>
+
+<main id="s4" class="scr">
+<div class="deck" id="deck">
+<div class="card"><div>Kabhi-kabhi zindagi mein kuch log aise mil jaate hain, jinke milne ki humne kabhi kalpana bhi nahi ki hoti, lekin dheere-dheere woh hamari zindagi ka ek bahut achha hissa ban jaate hain. ❤️</div></div>
+<div class="card"><div>Hum dono ka ek college group mein milna bhi shayad ek coincidence hi tha, lekin aaj hum itne achhe dost hain, ye mere liye sach mein bahut special hai.</div></div>
+<div class="card"><div>Bhoomi, main aaj tak tumhare jaisi ladki se nahi mila. Tumhari nature, tumhara baat karne ka tareeka aur tumhari achhai tumhe sabse alag banati hai. Tum sach mein bahut achhi ho.</div></div>
+<div class="card"><div>Main bas itna kehna chahta hoon ki tum meri bahut achhi dost ho aur ek bahut pyari bahen bhi.</div></div>
+<div class="card"><div>Pata nahi ye dosti kaise shuru hui, lekin itna zaroor pata hai ki tumse milna meri life ke un achhe coincidences mein se ek hai, jiske liye main hamesha thankful rahunga.</div></div>
+<div class="card"><div>Bas aisi hi rehna, hamesha khush rehna aur apni smile kabhi mat khona. ❤️</div></div>
+<div class="card"><div>Thank you Bhoomi, meri life ki ek itni achhi dost aur bahen banne ke liye. 🥰</div></div>
+</div>
+<div class="dots" id="dots"></div>
+<button class="go" id="nx">Agla</button>
+</main>
+
+<canvas id="cv"></canvas>
+<script>
+// Asli link ke liye yahan Bhoomii ke birthday ki date daalo, jaise "2027-03-14T00:00:00"
+var TARGET="2026-12-21T00:00:00";
+function nextMidnight(){var d=new Date();d.setHours(24,0,0,0);return d}
+var T=TARGET?new Date(TARGET):nextMidnight();
+var cv=document.getElementById('cv'),cx=cv.getContext('2d'),P=[],run=false;
+function fit(){cv.width=innerWidth;cv.height=innerHeight}fit();addEventListener('resize',fit);
+var cols=['#ffc83d','#ff6fa5','#5ce0c0','#fff4e0','#9b7bff'];
+function burst(){for(var i=0;i<150;i++)P.push({x:innerWidth/2,y:innerHeight*.4,vx:(Math.random()-.5)*17,vy:Math.random()*-15-3,s:Math.random()*8+4,c:cols[i%5],r:Math.random()*6,l:170});if(!run){run=true;tick()}}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(function(p){return p.l>0});P.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.r+=.2;p.l--;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});if(P.length)requestAnimationFrame(tick);else run=false}
+function balloons(){for(var i=0;i<14;i++){var b=document.createElement('div');b.className='bal';b.style.left=(Math.random()*92)+'%';b.style.background=cols[i%5];b.style.animationDuration=(4+Math.random()*3)+'s';b.style.animationDelay=(Math.random()*1.2)+'s';document.body.appendChild(b);setTimeout(function(x){x.remove()},9000,b)}}
+function show(id){document.querySelectorAll('.scr').forEach(function(s){s.classList.toggle('on',s.id===id)});scrollTo(0,0)}
+function p2(n){return String(n).padStart(2,'0')}
+var iv;function upd(){var d=T-new Date();if(d<=0){clearInterval(iv);if(document.getElementById('s1').classList.contains('on'))show('s2');return}
+h.textContent=p2(Math.floor(d/36e5));m.textContent=p2(Math.floor(d/6e4)%60);s.textContent=p2(Math.floor(d/1e3)%60)}
+upd();iv=setInterval(upd,1000);
+if(location.hash==='#demo')skip.classList.remove('hidden');
+skip.onclick=function(){clearInterval(iv);show('s2')};
+gift.onclick=function(){gift.classList.add('open');burst();balloons();setTimeout(function(){show('s3');burst();setTimeout(burst,600)},900)};
+more.onclick=function(){show('s4');go(0)};
+var cards=document.querySelectorAll('.card'),i=0;
+function go(n){i=n;cards.forEach(function(c,k){c.classList.toggle('on',k===n)});dots.textContent=Array.from(cards).map(function(_,k){return k===n?'●':'○'}).join(' ');nx.textContent=n===cards.length-1?'Phir se dekho':'Agla'}
+nx.onclick=function(){if(i===cards.length-1){burst();balloons();go(0)}else go(i+1)};
+</script>
+</body>
+</html>
