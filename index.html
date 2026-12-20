@@ -2,6 +2,7 @@
 <html lang="hi">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
 <title>Bhoomii, tumhare liye</title>
 <meta name="claude:search" content="Birthday surprise page for a friend named Bhoomii. A countdown to midnight, then a gift box to tap open with confetti and balloons, then a few message cards from her best friend. Plum, marigold and pink colours.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -57,7 +58,7 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
 
 <main id="s1" class="scr on">
 <h1 class="t">Bhoomii, ruko zara...</h1>
-<p class="sub">Kuch khaas tumhari ghadi ka intezaar kar raha hai.</p>
+<p class="sub">Shubh ne tumhare liye kuch khaas bheja hai. Bas 12 bajne ka intezaar hai.</p>
 <div class="timer" id="tm"><div><b id="h">00</b><span>ghante</span></div><div><b id="m">00</b><span>minute</span></div><div><b id="s">00</b><span>second</span></div></div>
 <button class="link hidden" id="skip">Demo: countdown chhodo, seedha dikhao</button>
 </main>
@@ -70,7 +71,7 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
 
 <main id="s3" class="scr">
 <h1 class="big">Happy Birthday<br>Bhoomii!</h1>
-<p class="sub">Meri sabse achhi dost ke liye, kuch baatein.</p>
+<p class="sub">Meri sabse achhi dost ke liye, kuch baatein.<br>Shubh ki taraf se 🎁</p>
 <button class="go" id="more">Aage padho</button>
 </main>
 
@@ -90,6 +91,12 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:6}
 
 <canvas id="cv"></canvas>
 <script>
+// Kitni baar khul sakta hai (ek hi phone/browser par). Badalna ho to ye number badlo.
+var MAX_OPENS=3;
+(function(){var n=0;try{n=parseInt(localStorage.getItem('bday_opens')||'0',10)||0}catch(e){}
+if(location.hash!=='#demo'){n++;try{localStorage.setItem('bday_opens',String(n))}catch(e){}}
+if(n>MAX_OPENS){document.body.innerHTML='<main style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;font-family:Hind,system-ui,sans-serif"><h1 style="font:800 34px Baloo 2,sans-serif;margin:0 0 12px">Ye surprise ab khul chuka hai</h1><p style="font-size:19px;max-width:28ch;line-height:1.5;opacity:.8">Ye sirf '+MAX_OPENS+' baar hi khulta tha. Happy Birthday Bhoomi!</p></main>';throw new Error('limit')}})();
+
 // Asli link ke liye yahan Bhoomii ke birthday ki date daalo, jaise "2027-03-14T00:00:00"
 var TARGET="2026-12-21T00:00:00";
 function nextMidnight(){var d=new Date();d.setHours(24,0,0,0);return d}
